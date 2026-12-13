@@ -102,6 +102,8 @@ export const siteConfig = {
     ],
   },
   footer: {
+    /** Équipe du projet étudiant (prénoms fournis par le porteur de projet). */
+    projectTeam: "Projet étudiant réalisé par Kennedy, Martin et Teddy.",
     blurb:
       "NautiFlow coordonne le transfert maritime de bateaux de plaisance avec des professionnels indépendants, sur la façade Atlantique.",
   },

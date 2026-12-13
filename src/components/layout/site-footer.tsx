@@ -30,6 +30,7 @@ export function SiteFooter() {
           <p className="mt-4 text-sm text-surface/80">
             Zone : {zone.summary}
           </p>
+          <p className="mt-4 text-sm font-bold text-surface">{footer.projectTeam}</p>
         </div>
         <nav aria-label="Pied de page : navigation">
           <LinkList title="Navigation" links={nav.primary} />
