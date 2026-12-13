@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #092333;
+  --color-sea-700: #164b63;
+  --color-sea-600: #1f6e75;
+  /* Décor et UI non textuelle uniquement. */
+  --color-sea-500: #2a8990;
+  --color-sea-300: #6fc3c9;
+  --color-surface: #f5f4f0;
+  --color-surface-alt: #e7ecec;
+  /* Aplat de bouton avec texte ink, ou texte sur fond ink. */
+  --color-accent: #e49a54;
+  --color-danger: #b3261e;
+  --color-warning-text: #9a5413;
+  --color-muted: #4f6b78;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --shadow-pop: 0 6px 24px -8px rgb(9 35 51 / 0.25);
+}
+
+/* Les variables next/font sont injectées sur <html> : @theme inline les résout au bon endroit. */
+@theme inline {
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible,
+  [data-on-dark] :focus-visible {
+    outline-color: var(--color-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
